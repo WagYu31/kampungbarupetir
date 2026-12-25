@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-cormorant);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+:root {
+  --pine-deep: #0a241e;
+  --pine-mid: #12362d;
+  --copper: #c4551a;
+  --copper-bright: #dd6f2c;
+  --champagne: #d4b06a;
+  --porcelain: #f8f7f2;
+  --ivory: #ffffff;
+  --ink-pine: #0a241e;
+  --ink-muted: #475a53;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  background-color: var(--porcelain);
+  color: var(--ink-pine);
+}
+
+h1,
+h2,
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Tactile museum-paper grain overlay (fixed, zero scroll repaint) */
+.luxury-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* Native CSS Scroll-Driven Progress Bar with explicit Baseline feature + motion guards */
+@keyframes kpbaru-scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.css-scroll-progress {
+  transform-origin: left center;
+}
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .css-scroll-progress {
+      animation: kpbaru-scroll-progress linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0% 100%;
+    }
+  }
+}
+
+/* Subtle Sovereign Ambient Backgrounds */
+.bg-porcelain-glow {
+  background-color: #f8f7f2;
+  background-image:
+    radial-gradient(62% 52% at 88% 8%, rgba(212, 176, 106, 0.14), transparent 70%),
+    radial-gradient(48% 42% at 8% 92%, rgba(10, 36, 30, 0.05), transparent 72%);
+}
+
+.bg-pine-sovereign {
+  background-color: #0a241e;
+  background-image:
+    radial-gradient(58% 60% at 84% 12%, rgba(196, 85, 26, 0.19), transparent 68%),
+    radial-gradient(50% 52% at 12% 88%, rgba(212, 176, 106, 0.11), transparent 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+}
+
+/* Frosted glass fallback for prefers-reduced-transparency */
+@media (prefers-reduced-transparency: reduce) {
+  .luxury-glass-light {
+    background-color: #f8f7f2 !important;
+    backdrop-filter: none !important;
+  }
+  .luxury-glass-dark {
+    background-color: #0a241e !important;
+    backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
